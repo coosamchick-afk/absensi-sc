@@ -2199,14 +2199,21 @@ async function submitAttendance(tipe) {
           document.getElementById("slpPerJam").textContent = s.gajiPerJam || "Rp0";
           document.getElementById("slpPerMenit").textContent = s.gajiPerMenit || "Rp0";
 
-          document.getElementById("slpRincianRows").innerHTML = (s.rincian || []).map(r => `
-            <div class="grid grid-cols-12 px-2.5 py-1.5 items-center">
-              <div class="col-span-5 font-semibold text-slate-700">${r.keterangan}</div>
-              <div class="col-span-2 text-center text-slate-500">${r.waktu || "-"}</div>
-              <div class="col-span-2 text-right text-slate-500">${r.gaji}</div>
-              <div class="col-span-3 text-right font-bold text-slate-800">${r.total}</div>
-            </div>
-          `).join("");
+          document.getElementById("slpRincianRows").innerHTML = (s.rincian || []).map(r => {
+            const isTerlambat = String(r.keterangan || "").toUpperCase().includes("TERLAMBAT");
+            const rowClass = isTerlambat ? "bg-red-600 text-white font-extrabold" : "text-slate-700";
+            const subTextClass = isTerlambat ? "text-red-100" : "text-slate-500";
+            const totalTextClass = isTerlambat ? "text-white font-black" : "font-bold text-slate-800";
+
+            return `
+              <div class="grid grid-cols-12 px-2.5 py-1.5 items-center ${rowClass}">
+                <div class="col-span-5 font-semibold">${r.keterangan}</div>
+                <div class="col-span-2 text-center ${subTextClass}">${r.waktu || "-"}</div>
+                <div class="col-span-2 text-right ${subTextClass}">${r.gaji}</div>
+                <div class="col-span-3 text-right ${totalTextClass}">${r.total}</div>
+              </div>
+            `;
+          }).join("");
 
           document.getElementById("slpGrandTotal").textContent = s.grandTotal || "Rp0";
           document.getElementById("slpThp").textContent = s.takeHomePay || "Rp0";
