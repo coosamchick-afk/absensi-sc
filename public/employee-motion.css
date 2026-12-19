@@ -1,0 +1,67 @@
+/* SAMCHICK Employee Portal 01G — restrained native-style motion. */
+:root{--sc-motion-time:210ms;--sc-motion-ease:cubic-bezier(.2,.75,.25,1)}
+@keyframes sc-loader-in{from{opacity:0}to{opacity:1}}
+@keyframes sc-loader-brand{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sc-loader-sweep{from{transform:translateX(-120%)}to{transform:translateX(300%)}}
+@keyframes sc-modal-fade{from{opacity:0}to{opacity:1}}
+@keyframes sc-panel-in{from{opacity:.55;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sc-preview-in{from{opacity:.3;transform:scale(.99)}to{opacity:1;transform:scale(1)}}
+@keyframes sc-skeleton-wave{0%{background-position:180% 0}100%{background-position:-80% 0}}
+@keyframes sc-toast-in{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sc-check-in{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@keyframes sc-camera-spin{to{transform:rotate(360deg)}}
+#scLoginLoader.hidden{display:none!important}
+#scLoginLoader{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#fbfaf4;padding:24px;overflow:auto;animation:sc-loader-in 140ms ease-out both;color:#252821}
+.sc-login-loader-inner{width:min(100%,340px);display:flex;flex-direction:column;align-items:center;text-align:center;animation:sc-loader-brand 250ms var(--sc-motion-ease) both}
+.sc-login-logo{width:min(156px,46vw);height:auto;max-height:78px;object-fit:contain;mix-blend-mode:multiply;display:block}
+.sc-login-loader-inner h2{font-size:21px;line-height:1.25;font-weight:800;letter-spacing:-.65px;margin:25px 0 6px}
+.sc-login-loader-inner p{font-size:13px;line-height:1.5;color:#696c60;margin:0}
+.sc-login-track{position:relative;width:min(220px,70%);height:5px;border-radius:99px;background:#eee9d9;overflow:hidden;margin:23px 0 0}
+.sc-login-track::after{content:"";position:absolute;inset:0 auto 0 0;width:38%;border-radius:99px;background:linear-gradient(90deg,#ffcb14,#e29e06);animation:sc-loader-sweep 1.15s cubic-bezier(.5,.05,.4,.95) infinite}
+#bottomNav button{transition:color 170ms ease,transform 150ms ease}
+#bottomNav button svg{transition:background-color 180ms ease,box-shadow 180ms ease,color 180ms ease}
+#appView button,.sc-modal button,.sc-form-view button,#globalHeader button,#btnLogin{transition:transform 140ms ease,background-color 160ms ease,border-color 160ms ease,color 160ms ease,box-shadow 160ms ease}
+#appView button:not(:disabled):active,.sc-modal button:not(:disabled):active,#bottomNav button:not(:disabled):active,.sc-form-view button:not(:disabled):active,#globalHeader button:not(:disabled):active,#btnLogin:not(:disabled):active{transform:scale(.97)}
+.sc-modal:not(.hidden){animation:sc-modal-fade 180ms ease-out both!important;overscroll-behavior:contain}
+.sc-modal:not(.hidden) .sc-modal-panel{animation:sc-panel-in 230ms var(--sc-motion-ease) backwards!important}
+.sc-motion-enter{animation:sc-panel-in var(--sc-motion-time) var(--sc-motion-ease) backwards!important}
+.sc-skeleton-cell,.sc-skeleton-surface{background:linear-gradient(105deg,#eae7dc 0%,#f5f2e9 47%,#eae7dc 73%)!important;background-size:220% 100%!important;animation:sc-skeleton-wave 1.25s ease-in-out infinite!important;border-radius:10px}
+.sc-calendar>.sc-skeleton-cell{height:40px;display:block}
+#scPrayerCard.sc-prayer-loading #scPrayerList button:disabled{animation:sc-skeleton-wave 1.35s ease-in-out infinite;background:linear-gradient(105deg,#f6f5e6a8 0%,#ffffffd0 48%,#f6f5e6a8 73%)!important;background-size:220% 100%!important}
+#scPrayerModal .sc-modal-panel{padding:14px!important}
+.sc-prayer-dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:12px}
+.sc-prayer-dialog-header h2{font-size:17px;font-weight:800;line-height:1.3;margin:0}
+.sc-prayer-dialog-header p{color:#74766b;font-size:11px;margin-top:3px}
+.sc-prayer-close{display:grid;place-items:center;width:38px;height:38px;flex:none;background:#f2efe3;color:#53564a;border-radius:11px;border:1px solid #e5e1d3}
+.sc-prayer-close svg{width:20px;height:20px}
+.sc-prayer-camera-frame{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;aspect-ratio:4/3;max-height:43dvh;min-height:160px;border-radius:14px;overflow:hidden;background:#292e27}
+#scPrayerModal #scPrayerVideo,#scPrayerModal #scPrayerPreview{grid-area:1/1;width:100%!important;height:100%!important;min-height:0;max-height:100%!important;margin:0!important;border-radius:0!important;object-fit:contain!important;background:#292e27!important}
+#scPrayerVideo.sc-camera-mirror{transform:scaleX(-1)}
+#scPrayerPreview:not(.hidden){animation:sc-preview-in 190ms var(--sc-motion-ease) both}
+.sc-prayer-camera-empty{grid-area:1/1;width:100%;height:100%;display:grid;place-content:center;text-align:center;gap:10px;padding:20px;color:#e7e5db;font-size:12px;background:linear-gradient(110deg,#30372e,#3e473a,#30372e);background-size:200% 100%}
+.sc-camera-status-indicator{width:31px;height:31px;border:2px solid #ffffff45;border-top-color:#ffcb29;border-radius:50%;margin:0 auto;animation:sc-camera-spin .85s linear infinite}
+.sc-prayer-camera-empty.sc-camera-error .sc-camera-status-indicator{animation:none;border:0;border-radius:0;width:auto;height:auto}
+.sc-prayer-camera-empty.sc-camera-error .sc-camera-status-indicator::before{content:"!";display:grid;place-items:center;width:36px;height:36px;border:1px solid #eed479;color:#ffdf71;border-radius:50%;font-size:21px;font-weight:800}
+.sc-prayer-camera-empty.sc-camera-error{background:#333a30}
+.sc-prayer-camera-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0 7px}
+.sc-camera-label{font-size:11px;font-weight:650;color:#676c5e}
+#scPrayerFlip{min-height:36px!important;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:11px!important;font-weight:750!important;padding:7px 10px!important;border-radius:10px!important;white-space:nowrap}
+#scPrayerFlip svg{width:16px;height:16px}
+#scPrayerTake{font-size:13px!important;min-height:44px!important;background:#fff2be;color:#5d4908;border:1px solid #edd88b;border-radius:11px!important;width:100%;display:flex;align-items:center;justify-content:center}
+#scPrayerTake:disabled,#scPrayerFlip:disabled,.sc-prayer-close:disabled{opacity:.45;cursor:not-allowed}
+#scPrayerModal .sc-note{font-size:11.5px!important;line-height:1.55!important;margin:10px 0!important}
+#scPrayerModal .sc-note b{color:#393e32}
+#scPrayerGPS,#scPrayerClass,#scPrayerCaptureTime{overflow-wrap:anywhere}
+#scPrayerCaptureTime{font-size:11px;font-weight:650;margin:4px 0}
+.sc-prayer-footer{display:flex;gap:9px}
+.sc-prayer-footer button{flex:1;min-height:46px!important}
+#toast.sc-toast{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:10px;animation:sc-toast-in 210ms var(--sc-motion-ease) both!important;padding:12px 14px!important;line-height:1.45!important;max-width:min(92vw,420px)!important;overflow-wrap:anywhere}
+#toast.sc-toast.hidden{display:none!important}
+.sc-toast-marker{width:25px;height:25px;border:1.5px solid #ffffffb8;border-radius:50%;display:grid;place-items:center;flex:none;font-size:15px;font-weight:800}
+.sc-toast-success .sc-toast-marker{animation:sc-check-in 210ms var(--sc-motion-ease) both}
+.sc-toast-text{min-width:0}
+@media (max-width:365px){.sc-prayer-camera-frame{min-height:150px}.sc-prayer-dialog-header h2{font-size:15px}.sc-prayer-camera-tools{gap:5px}}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+ #scLoginLoader .sc-login-track::after{transform:none!important;width:38%;left:31%;background:#dfaf17;animation:none!important}
+}

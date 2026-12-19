@@ -1,0 +1,19 @@
+{
+  "name": "SAMCHICK Employee Portal",
+  "short_name": "SAMCHICK",
+  "description": "Aplikasi Kehadiran & Laporan Ibadah Harian Karyawan",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbfaf4",
+  "theme_color": "#fbfaf4",
+  "icons": [
+    {
+      "src": "./logo.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
